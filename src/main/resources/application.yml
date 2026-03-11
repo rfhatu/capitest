@@ -1,0 +1,42 @@
+spring:
+  application:
+    name: fraud-rule-engine
+  datasource:
+    url: jdbc:postgresql://localhost:5432/fraud
+    username: fraud
+    password: fraud
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        format_sql: true
+        jdbc:
+          time_zone: UTC
+  flyway:
+    enabled: true
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,prometheus
+
+security:
+  api-key: ${API_KEY:}
+
+fraud:
+  rules:
+    enabled: AMOUNT_THRESHOLD,VELOCITY,GEO_ANOMALY,NIGHT_OWL
+    params:
+      AMOUNT_THRESHOLD:
+        default: 15000
+      VELOCITY:
+        maxCount: 5
+        windowSec: 300
+      GEO_ANOMALY:
+        windowSec: 7200
+      NIGHT_OWL:
+        startHour: 0
+        endHour: 4
+        zone: Africa/Johannesburg
